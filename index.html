@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Limeda Creative House</title>
+<meta name="claude:search" content="Site vitrine de Limeda Creative House, maison créative au Bénin : maquillage, ongles, effets spéciaux, bijoux dentaires, perles et artisanat. On explore six départements depuis une nature morte 3D, on choisit des prestations et on prépare une demande WhatsApp. Bordeaux, or champagne, ivoire et noir. Landing page, prototype de site web.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Palette officielle : bordeaux profond, or champagne, crème ivoire, noir */
+:root{--bx:#5a0e22;--deep:#360613;--gold:#dcb97d;--iv:#f7eedd;--bk:#0b0708;--d:Gloock,"Bodoni 72",Didot,Georgia,serif;--g:max(5vw,18px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color-scheme:light;margin:0;background:var(--deep);color:var(--iv);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,80px)}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Bouton : shadcn/ui Button + Magic UI Shimmer Button */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--gold);color:var(--bk);font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease)}
+.btn::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 35%,#fff6e3 50%,transparent 65%);transform:translateX(-110%);animation:shim 5s infinite}
+@keyframes shim{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+.btn:active{transform:scale(.97)}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.line::before{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol></svg>
+
+<style>
+.nav{position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;gap:30px;padding:16px var(--g);transition:background .3s,padding .3s}
+.nav.on{background:var(--bk);padding-block:9px}
+.logo{margin-right:auto;font:24px/1 var(--d);text-decoration:none;color:var(--iv)}.logo small{display:block;margin-top:3px;font:500 13px/1 "Instrument Sans",sans-serif;color:var(--gold)}
+.nav>a:not(.logo,.btn){text-decoration:none;font-weight:500;padding:10px 0;background:linear-gradient(var(--gold),var(--gold)) 0 80%/0 1.5px no-repeat;transition:background-size .35s var(--ease)}.nav>a:not(.logo,.btn):hover{background-size:100% 1.5px}
+.nav .btn{min-height:44px;padding:0 20px}
+#burger{display:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--gold);color:var(--bk);place-items:center}
+/* Menu mobile : shadcn/ui Sheet */
+#sheet{width:min(360px,88vw);height:100dvh;max-height:none;margin:0 0 0 auto;padding:22px;border:0;background:var(--bx);color:var(--iv);transition:transform .45s var(--ease),display .45s allow-discrete,overlay .45s allow-discrete;transform:translateX(100%)}
+#sheet[open]{transform:none}@starting-style{#sheet[open]{transform:translateX(100%)}}#sheet::backdrop{background:#0b0708b3}
+#sheet a:not(.btn){display:block;padding:14px 0;font:30px/1.1 var(--d);text-decoration:none;border-bottom:1px solid #dcb97d55}#sheet .btn{width:100%;margin-top:26px}
+#sheet button{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;border:0;background:none}
+@media(max-width:860px){.nav>a:not(.logo){display:none!important}#burger{display:grid}}
+
+.hero{position:relative;height:100svh;min-height:640px;max-height:1200px;overflow:hidden;background:#26040d}
+.stage{position:absolute;right:0;bottom:0;height:100%;aspect-ratio:1920/1160;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%);will-change:transform}
+.stage picture,.stage img{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#26030cd9,#26030c00 46%)}
+.copy{position:absolute;inset:0 auto 0 var(--g);display:flex;flex-direction:column;justify-content:center;gap:26px;width:min(500px,31vw);padding-top:50px;pointer-events:none}.copy>*{pointer-events:auto}
+h1{font-size:clamp(50px,6.1vw,116px);line-height:.96}
+h1 span{display:block;animation:rise 1.1s var(--ease) backwards}h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{transform:translateY(.35em);filter:blur(10px);opacity:0}}
+.copy p{max-width:34ch;font-size:18px}.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;min-width:44px;min-height:48px;justify-content:flex-end;text-decoration:none;font-weight:600;font-size:15px;line-height:1;white-space:nowrap}.plq::after{display:none}
+.hot b{font-weight:600;padding:8px 13px;border-radius:99px;background:#0b0708c9;color:var(--iv);transition:background .25s,color .25s}
+.hot::after{content:"";width:1.5px;height:20px;background:var(--gold);transition:height .35s var(--ease)}
+.hot:hover b,.hot:focus-visible b{background:var(--gold);color:var(--bk)}.hot:hover::after{height:32px}
+@media(max-width:860px),(max-aspect-ratio:31/20){.hero{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;background:#380712}.copy{order:-1;position:relative;inset:auto;z-index:1;width:auto;max-width:640px;padding:104px var(--g) 0;gap:18px}h1{font-size:clamp(54px,16.5vw,104px)}.stage{position:relative;width:100%;height:auto;aspect-ratio:1080/1000;margin-top:-10px;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}.shade{display:none}.hot{left:var(--mx);top:var(--my);font-size:13px}.hot b{padding:6px 9px}.hot::after{height:10px}}
+@media(min-width:600px) and (max-width:860px),(min-width:600px) and (max-aspect-ratio:31/20){.copy{padding-top:88px;gap:16px}h1{font-size:clamp(58px,9.4vw,98px)}.stage{margin-top:clamp(-19vw,calc(290px - 47vw),-5vw)}.hot{font-size:15px}}
+</style>
+<header class="nav" id="nav"><a class="logo" href="#accueil">Limeda<small>Creative House</small></a><a href="#maison">La maison</a><a href="#departements">Départements</a><a href="#creations">Créations</a><a href="#contact">Contact</a><a class="btn" href="#demande">Composer ma demande</a><button id="burger" aria-label="Ouvrir le menu"><svg class="i"><use href="#menu"/></svg></button></header>
+<dialog id="sheet" aria-label="Menu"><button aria-label="Fermer le menu"><svg class="i"><use href="#x"/></svg></button><a href="#maison">La maison</a><a href="#departements">Départements</a><a href="#creations">Créations</a><a href="#contact">Contact</a><a class="btn" href="#demande">Composer ma demande</a></dialog>
+<main>
+<section class="hero" id="accueil">
+<div class="stage" id="stage"><picture><source media="(max-width:860px),(max-aspect-ratio:31/20)" srcset="img/hero_m.webp"><img src="img/hero.webp" alt="Nature morte bordeaux : rouge à lèvres, vernis, masque noir veiné d'or, grillz, perles et pelote de laine" fetchpriority="high"></picture>
+<a class="hot" href="#beauty" style="--x:38.1%;--y:49.8%;--mx:11.7%;--my:45.6%"><b>Beauty</b></a><a class="hot" href="#nails" style="--x:51.2%;--y:33.5%;--mx:31.5%;--my:30%"><b>Nails</b></a><a class="hot plq" href="#fx" style="--x:67.1%;--y:61%;--mx:54.5%;--my:56%"><b>FX Studio</b></a><a class="hot" href="#craft" style="--x:88.9%;--y:40.5%;--mx:86.3%;--my:37%"><b>Craft &amp; Design</b></a><a class="hot" href="#smile" style="--x:78.6%;--y:71.5%;--mx:70.4%;--my:65.8%"><b>Smile &amp; Gems</b></a><a class="hot plq" href="#beads" style="--x:60.6%;--y:94.5%;--mx:43.9%;--my:90%"><b>Beads &amp; Perlage</b></a></div>
+<div class="shade"></div>
+<div class="copy"><h1 aria-label="Créer, sublimer, inspirer."><span>Créer</span><span>Sublimer</span><span>Inspirer.</span></h1><p>Beauté, art et création faite main. Une maison créative africaine, six départements, au Bénin.</p><div class="cta"><a class="btn" href="#demande">Composer ma demande</a><a class="btn line" href="#departements">Découvrir</a></div></div>
+</section>
+
+<style>
+/* Magic UI Marquee */
+.mq{display:flex;overflow:hidden;background:var(--gold);color:var(--bk);padding:17px 0;font:25px/1.2 var(--d)}
+.mq div{display:flex;flex:none;animation:mq 60s linear infinite}.mq:hover div{animation-play-state:paused}
+.mq span{white-space:nowrap;display:flex;align-items:center}.mq span::after{content:"";width:13px;height:13px;margin:0 26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b8415c,var(--bx) 55%,var(--deep))}
+@keyframes mq{to{transform:translateX(-100%)}}
+.maison{background:var(--iv);color:var(--bk);padding:clamp(70px,10vw,150px) var(--g);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:center}
+.maison h2{color:var(--bx);margin-bottom:32px}
+#rv{font:clamp(23px,2.35vw,34px)/1.32 var(--d);letter-spacing:0;color:var(--bx)}#rv span{opacity:var(--o,1)}
+.maison p+p{margin-top:28px;max-width:56ch}
+.lens{position:relative;border-radius:50% 50% 14px 14px/38% 38% 14px 14px;overflow:hidden;aspect-ratio:4/5;cursor:zoom-in}.lens img{width:100%;height:100%;object-fit:cover}
+.lens i{position:absolute;inset:0;background:url(img/beads_b.webp) center/cover;transform:scale(1.9);transform-origin:var(--lx,50%) var(--ly,50%);clip-path:circle(0 at var(--lx,50%) var(--ly,50%));transition:clip-path .3s var(--ease)}.lens:hover i{clip-path:circle(17% at var(--lx) var(--ly))}
+@media(max-width:860px){.maison{grid-template-columns:minmax(0,1fr)}.lens{aspect-ratio:1}}
+</style>
+<div class="mq" id="mq" aria-hidden="true"></div>
+<section class="maison" id="maison"><div><h2>Une maison, plusieurs univers</h2><p id="rv">Limeda Creative House réunit la beauté, l'esthétique, l'art, la création et l'expression artistique sous un même toit, avec savoir-faire, élégance et originalité.</p><p>La maison a pour ambition de valoriser la créativité, de sublimer les personnes et de proposer des réalisations qui reflètent l'identité, le style et les aspirations de chacun.</p></div><div class="lens" id="lens"><img src="img/beads_b.webp" alt="Rangs de perles bordeaux, ivoire, noires et or" loading="lazy"><i></i></div></section>
+
+<style>
+/* Panneaux empilés : chaque département recouvre le précédent */
+.dep{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh;background:var(--c);color:var(--f);overflow:hidden}
+.dep figure{margin:0;position:relative;-webkit-mask:linear-gradient(270deg,transparent,#000 22%);mask:linear-gradient(270deg,transparent,#000 22%)}.dep figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dep:nth-child(even) figure{order:2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%);mask-image:linear-gradient(90deg,transparent,#000 13%)}
+.dep .t{align-self:center;padding:84px var(--g) 48px;max-width:760px}.dep:nth-child(odd) .t{padding-left:2vw}.dep:nth-child(even) .t{padding-right:2vw;justify-self:end;width:100%}
+.dep h2{font-size:clamp(42px,5.6vw,88px)}.dep .t>p{margin:16px 0 26px;font-size:19px;max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 17px 8px 13px;border-radius:99px;border:1.5px solid color-mix(in srgb,currentColor 45%,transparent);background:none;text-align:left;line-height:1.25;font-weight:500;transition:background .25s,color .25s,border-color .25s}
+.chip:hover{border-color:currentColor}.chip[aria-pressed=true]{background:var(--s,var(--gold));border-color:var(--s,var(--gold));color:var(--st,var(--bk))}
+.dep .note{font-size:15px;margin:24px 0 0!important;padding-top:16px;border-top:1.5px solid currentColor;max-width:58ch!important}
+.dep .hint{font-size:15px;margin:20px 0 0}
+@media(min-width:861px) and (min-height:700px){.dep{position:sticky;top:0;height:100svh}}
+@media(max-width:860px){.dep{grid-template-columns:minmax(0,1fr);min-height:0}.dep figure,.dep:nth-child(even) figure{order:0;height:96vw;max-height:620px;-webkit-mask:linear-gradient(0deg,transparent,#000 20%);mask:linear-gradient(0deg,transparent,#000 20%)}.dep .t,.dep:nth-child(n) .t{padding:0 var(--g) 58px;max-width:none}}
+</style>
+<div id="departements"></div>
+
+<style>
+.crea{position:relative;background:var(--deep);padding:clamp(70px,9vw,130px) 0}
+.crea header{display:flex;align-items:end;gap:20px;padding:0 var(--g) 36px}.crea header div{margin-right:auto}.crea header p{margin-top:14px;max-width:56ch}
+.arr{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;border:1.5px solid var(--gold);background:none;color:var(--gold);transition:background .25s,color .25s}.arr:hover{background:var(--gold);color:var(--bk)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);padding:0 var(--g) 8px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:none;width:min(76vw,430px);margin:0;scroll-snap-align:start}.rail figure:nth-child(even){padding-top:46px}
+.rail div{overflow:hidden;border-radius:10px;aspect-ratio:1}.rail img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}.rail figure:hover img{transform:scale(1.07)}
+.rail figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:14px}.rail b{font:22px/1.2 var(--d)}.rail span{color:var(--gold);white-space:nowrap}
+@media(max-width:600px){.crea .arr{display:none}}
+</style>
+<section class="crea" id="creations"><header><div><h2>Nouvelles créations</h2><p>Images 3D de démonstration, à remplacer par les photos des réalisations de la maison.</p></div><button class="arr" id="prev" aria-label="Créations précédentes"><svg class="i"><use href="#left"/></svg></button><button class="arr" id="next" aria-label="Créations suivantes"><svg class="i"><use href="#right"/></svg></button></header><div class="rail" id="rail" tabindex="0" aria-label="Galerie des créations"></div></section>
+
+<style>
+.dem{background:var(--bk);padding:clamp(70px,9vw,130px) var(--g)}
+.dem>p{max-width:56ch;margin:18px 0 44px;font-size:19px}
+.form{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+/* shadcn/ui Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px;border-bottom:1.5px solid #dcb97d55}
+.tabs button{position:relative;min-height:46px;padding:0 10px;font-size:16px;white-space:nowrap;border:0;background:none;font-weight:500}.tabs button::after{content:"";position:absolute;inset:auto 0 -1.5px;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .3s var(--ease)}.tabs [aria-selected=true]{color:var(--gold)}.tabs [aria-selected=true]::after{transform:none}.tabs sup{font-size:13px;margin-left:4px}
+#pane{min-height:164px;align-content:start}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}.f label{font-weight:500}.f .w{grid-column:1/-1}
+.f input,.f textarea{display:block;width:100%;margin-top:7px;min-height:50px;padding:12px 15px;font-size:16px;border:1.5px solid #f7eedd59;border-radius:9px;background:#f7eedd0f;color-scheme:dark}.f textarea{min-height:96px;resize:vertical}.f :is(input,textarea):focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px #dcb97d44}
+/* Magic UI Border Beam */
+.msg{position:sticky;top:90px;padding:26px;border-radius:20px;background:var(--bx)}
+.beam{position:absolute;inset:0;border:2px solid transparent;border-radius:inherit;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+.beam::before{content:"";position:absolute;width:130px;aspect-ratio:1;background:linear-gradient(to left,#fff3da,var(--gold),transparent);offset-path:rect(0 auto auto 0 round 130px);animation:beam 8s linear infinite}@keyframes beam{from{offset-distance:0%}to{offset-distance:100%}}
+.msg h3{font-size:28px}.bub{margin:18px 0;padding:17px 19px;border-radius:4px 18px 18px 18px;background:var(--iv);color:var(--bk);white-space:pre-line;overflow-wrap:anywhere;font-size:16px}
+.msg .btn{width:100%}.msg .btn+.btn{margin-top:10px}.msg p{font-size:15px;margin-top:14px}
+@media(max-width:860px){.form{grid-template-columns:minmax(0,1fr)}.msg{position:relative;top:0}}@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}}
+</style>
+<section class="dem" id="demande"><h2>Composez votre demande</h2><p>Choisissez une ou plusieurs prestations. Le message se rédige tout seul et s'ouvre dans WhatsApp, prêt à envoyer.</p>
+<div class="form"><div><div class="tabs" id="tabs" role="tablist" aria-label="Départements"></div><div class="chips" id="pane" role="tabpanel"></div><div class="f"><label>Votre nom<input id="nom" autocomplete="name" maxlength="80"></label><label>Date souhaitée<input id="date" type="date"></label><label class="w">Précisions<textarea id="note" maxlength="600" placeholder="Occasion, couleurs, nombre de personnes…"></textarea></label></div></div>
+<aside class="msg"><div class="beam"></div><h3>Votre message</h3><div class="bub" id="bub" aria-live="polite"></div><a class="btn" id="wa" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a><button class="btn line" id="cp"><svg class="i"><use href="#copy"/></svg><span>Copier le message</span></button><p>Au 01 53 29 74 00. Demandez votre tarif directement dans la conversation.</p></aside></div></section>
+
+<style>
+.con{background:var(--iv);color:var(--bk);padding:clamp(70px,9vw,130px) var(--g)}
+.con h2{color:var(--bx);margin-bottom:42px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
+.rows>*{display:block;padding:22px 0;border-top:1.5px solid var(--bx);text-decoration:none;color:var(--bx)}.rows small{display:block;font-size:16px;color:var(--bk)}.rows b{font:clamp(23px,2.25vw,36px)/1.2 var(--d);overflow-wrap:anywhere;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 3px no-repeat;transition:background-size .4s var(--ease)}.rows a:hover b{background-size:100% 3px}
+.con h3{font-size:32px;color:var(--bx);margin:54px 0 20px}
+.soc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.soc>*{display:block;padding:20px 22px;border-radius:12px;background:var(--bx);color:var(--iv);text-decoration:none;overflow-wrap:anywhere}.soc b{display:block;font-weight:500;color:var(--gold);font-size:15px}
+@media(max-width:860px){.soc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--bx);padding:54px var(--g) 0;overflow:hidden}footer div{display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:space-between}
+footer strong{display:block;margin:26px 0 -.13em;font:400 28.5vw/.86 var(--d);letter-spacing:-.03em;margin-left:-.03em;color:var(--gold);white-space:nowrap}
+#bar{position:fixed;z-index:40;left:50%;bottom:20px;transform:translate(-50%,150%);visibility:hidden;transition:transform .5s var(--ease),visibility .5s;box-shadow:0 10px 34px #0b070880;border:2px solid var(--bk)}#bar.on{transform:translate(-50%,0);visibility:visible}
+</style>
+<section class="con" id="contact"><h2>Parlons de votre projet</h2><div class="rows"><a href="https://wa.me/2290153297400" target="_blank" rel="noopener"><small>WhatsApp</small><b>01 53 29 74 00</b></a><a href="tel:+2290143081883"><small>Téléphone</small><b>01 43 08 18 83</b></a><a href="mailto:limedacreativehouse01@gmail.com"><small>E-mail</small><b>limedacreativehouse01<wbr>@gmail.com</b></a><div><small>Adresse</small><b>Abomey-Calavi, Bénin</b></div></div>
+<h3>Suivre la maison</h3><div class="soc"><a href="https://www.instagram.com/lch_.01" target="_blank" rel="noopener"><b>Instagram</b>lch_.01</a><div><b>TikTok</b>Limedacreativehouse</div><div><b>Facebook</b>limeda SEHOUNKO</div><div><b>Chaîne WhatsApp</b>communauté LCH</div></div></section>
+</main>
+<footer><div><span>Créer • Sublimer • Inspirer.</span><span>© Limeda Creative House</span></div><strong aria-hidden="true">Limeda</strong></footer>
+<a class="btn" id="bar" href="#demande"></a>
+
+<script>
+{
+/* ===== CONTENU MODIFIABLE =====
+   Services, tarifs et créations se mettent à jour ici.
+   Un tarif : remplacer 'Manucure et pédicure' par ['Manucure et pédicure','5 000 FCFA']. */
+const DEP=[
+{id:'beauty',n:'Beauty',t:'Services professionnels de maquillage, du jour J au plateau photo.',c:'#5a0e22',f:'#f7eedd',s:['Maquillage professionnel','Maquillage de mariée','Cérémonies et événements','Maquillage photo et vidéo','Mise en beauté personnalisée']},
+{id:'nails',n:'Nails',t:'La beauté des mains et des pieds, de la manucure au nail art.',c:'#f2dfbd',f:'#0b0708',sel:'#5a0e22',st:'#f7eedd',s:['Manucure et pédicure','Vernis classique et semi-permanent','Pose de gel et capsules',"Extensions d'ongles",'Nail art et French manucure','Remplissage et entretien','Renforcement des ongles naturels','Soins des mains et des pieds']},
+{id:'fx',n:'FX Studio',t:'Maquillage artistique et effets spéciaux pour films, clips musicaux et théâtre.',c:'#0b0708',f:'#f7eedd',s:['Maquillage cinématographique','Effets spéciaux (SFX)','Blessures et cicatrices artificielles','Transformations artistiques','Créatures et personnages fantastiques','Films, clips musicaux et théâtre']},
+{id:'smile',n:'Smile & Gems',t:'Créations et ornements esthétiques du sourire.',c:'#dcb97d',f:'#0b0708',sel:'#5a0e22',st:'#f7eedd',s:['Bijoux dentaires (tooth gems)','Ornements personnalisés du sourire','Grillz sur mesure','Créations autour du sourire'],note:"Toute intervention touchant aux dents ou aux tissus buccaux est réalisée exclusivement par des professionnels dentaires légalement qualifiés, conformément à la réglementation applicable."},
+{id:'beads',n:'Beads & Perlage',t:'Créations artisanales en perles et accessoires personnalisés.',c:'#5a0e22',f:'#f7eedd',s:['Bracelets en perles','Colliers et bijoux personnalisés','Perles de taille','Chevillères','Accessoires pour cheveux','Sacs perlés','Parures et ensembles','Cérémonies et événements','Collections limitées']},
+{id:'craft',n:'Craft & Design',t:'Créations artisanales et objets faits main, en pièces uniques et petites collections.',c:'#f7eedd',f:'#0b0708',sel:'#5a0e22',st:'#f7eedd',s:['Tricot et crochet','Sacs faits main','Accessoires vestimentaires','Décoration et articles textiles','Objets personnalisés','Cadeaux créatifs','Pièces uniques et petites collections','Créations sur commande']}];
+const CREA=[['beads_b','Rangs bordeaux et ivoire','Beads'],['fx_b','Masque aux fissures d\'or','FX Studio'],['nails_b','French dorée','Nails'],['smile_b','Grillz serti','Smile'],['beauty_b','Duo de rouges','Beauty'],['craft_b','Laine et maille','Craft']];
+const WA='2290153297400';
+
+const $=i=>document.getElementById(i),ic=n=>`<svg class="i"><use href="#${n}"/></svg>`,nm=s=>Array.isArray(s)?s[0]:s,px=s=>Array.isArray(s)?` · ${s[1]}`:'';
+const sel=new Set();let tab=0;
+const chip=(d,i)=>{const k=d.id+':'+i,on=sel.has(k);return `<button class="chip" data-k="${k}" aria-pressed="${on}">${ic(on?'check':'plus')}<span>${nm(d.s[i])}${px(d.s[i])}</span></button>`};
+$('departements').innerHTML=DEP.map(d=>`<section class="dep" id="${d.id}" style="--c:${d.c};--f:${d.f};${d.sel?`--s:${d.sel};--st:${d.st}`:''}"><figure><img src="img/${d.id}.webp" alt="" loading="lazy"></figure><div class="t"><h2>Limeda ${d.n}</h2><p>${d.t}</p><div class="chips">${d.s.map((_,i)=>chip(d,i)).join('')}</div>${d.note?`<p class="note">${d.note}</p>`:''}</div></section>`).join('');
+$('mq').innerHTML=`<div>${DEP.flatMap(d=>d.s.slice(0,4)).map(s=>`<span>${nm(s)}</span>`).join('')}</div>`.repeat(2);
+$('rail').innerHTML=CREA.map(c=>`<figure><div><img src="img/${c[0]}.webp" alt="${c[1]}" loading="lazy"></div><figcaption><b>${c[1]}</b><span>${c[2]}</span></figcaption></figure>`).join('');
+
+const text=()=>{const L=['Bonjour Limeda Creative House,'],n=$('nom').value.trim(),d=$('date').value,p=$('note').value.trim();
+ if(n)L.push(`Je suis ${n}.`);
+ if(sel.size){L.push('','Je souhaite :');for(const x of DEP)x.s.forEach((s,i)=>sel.has(x.id+':'+i)&&L.push(`- ${nm(s)} (${x.n})`))}else L.push('Je souhaite des informations sur vos prestations.');
+ if(d)L.push('',`Date souhaitée : ${d.split('-').reverse().join('/')}`);if(p)L.push('',p);L.push('','Pouvez-vous me donner le tarif et vos disponibilités ?');return L.join('\n')};
+const msg=()=>{const t=text();$('bub').textContent=t;$('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`};
+let seen=false;const bar=()=>{$('bar').textContent=`Ma demande : ${sel.size} prestation${sel.size>1?'s':''}`;$('bar').classList.toggle('on',sel.size>0&&!seen)};
+const draw=()=>{
+ $('tabs').innerHTML=DEP.map((d,i)=>{const c=d.s.filter((_,j)=>sel.has(d.id+':'+j)).length;return `<button role="tab" id="tab${i}" data-i="${i}" aria-selected="${i===tab}" tabindex="${i===tab?0:-1}">${d.n}${c?`<sup>${c}</sup>`:''}</button>`}).join('');
+ $('pane').innerHTML=DEP[tab].s.map((_,i)=>chip(DEP[tab],i)).join('');$('pane').setAttribute('aria-labelledby','tab'+tab);
+ document.querySelectorAll('.dep .chip').forEach(b=>{const on=sel.has(b.dataset.k);b.setAttribute('aria-pressed',on);b.querySelector('use').setAttribute('href',on?'#check':'#plus')});msg();bar()};
+document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,inP=b.closest('#pane');sel.has(k)?sel.delete(k):sel.add(k);if(!inP&&sel.has(k))tab=DEP.findIndex(d=>d.id===k.split(':')[0]);draw();if(inP)$('pane').querySelector(`[data-k="${k}"]`).focus({preventScroll:true})});
+const go=i=>{tab=(i+DEP.length)%DEP.length;draw();$('tab'+tab).focus({preventScroll:true})};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};$('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)go(tab+k)};
+for(const i of['nom','date','note'])$(i).addEventListener('input',msg);
+$('cp').onclick=async()=>{const s=$('cp').querySelector('span');try{await navigator.clipboard.writeText(text());s.textContent='Message copié'}catch{s.textContent='Sélectionnez le texte pour le copier'}setTimeout(()=>s.textContent='Copier le message',2200)};
+
+/* panneaux collants : une ancre vers un élément sticky doit viser sa position d'origine */
+const jump=id=>{const i=DEP.findIndex(d=>d.id===id);if(i<0)return false;let y=$('departements').getBoundingClientRect().top+scrollY;for(let j=0;j<i;j++)y+=$(DEP[j].id).offsetHeight;scrollTo({top:y});return true};
+document.querySelectorAll('.hot').forEach(a=>a.onclick=e=>{if(jump(a.hash.slice(1)))e.preventDefault()});
+$('burger').onclick=()=>$('sheet').showModal();$('sheet').onclick=e=>{if(e.target===$('sheet')||e.target.closest('a,button'))$('sheet').close()};
+const step=d=>$('rail').scrollBy({left:d*($('rail').firstElementChild.offsetWidth+18),behavior:'smooth'});$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('rail').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();step(k)}};
+$('lens').onpointermove=e=>{const r=$('lens').getBoundingClientRect();$('lens').style.setProperty('--lx',(e.clientX-r.left)/r.width*100+'%');$('lens').style.setProperty('--ly',(e.clientY-r.top)/r.height*100+'%')};
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Magic UI Text Reveal */
+const rv=$('rv');rv.innerHTML=rv.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=[...rv.children];
+const onS=()=>{$('nav').classList.toggle('on',scrollY>60);if(calm)return;const r=rv.getBoundingClientRect(),p=(innerHeight*.92-r.top)/(innerHeight*.5);ws.forEach((w,i)=>w.style.setProperty('--o',Math.min(1,Math.max(.4,.4+(p*ws.length-i)*.2))))};
+addEventListener('scroll',onS,{passive:true});onS();
+if(!calm&&matchMedia('(hover:hover) and (min-width:861px) and (min-aspect-ratio:31/20)').matches){let x=0,y=0,a=0,b=0,run=false;const f=()=>{a+=(x-a)*.06;b+=(y-b)*.06;$('stage').style.transform=`scale(1.03) translate(${a}px,${b}px)`;run=Math.abs(x-a)+Math.abs(y-b)>.1;if(run)requestAnimationFrame(f)};$('accueil').onpointermove=e=>{x=(.5-e.clientX/innerWidth)*22;y=(.5-e.clientY/innerHeight)*14;if(!run){run=true;requestAnimationFrame(f)}};f()}
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting||e[0].boundingClientRect.top<0;bar()});io.observe($('demande'));
+
+const F=['nom','date','note'],hot=window.claude?.hot;hot?.snapshot(()=>({s:[...sel],tab,f:F.map(i=>$(i).value)}));
+const start=d=>{if(d?.f){d.s.forEach(k=>sel.add(k));tab=d.tab||0;F.forEach((i,j)=>$(i).value=d.f[j]||'')}draw()};hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
