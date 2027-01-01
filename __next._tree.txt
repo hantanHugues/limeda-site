@@ -1,0 +1,4 @@
+:HL["/limeda-site/_next/static/chunks/0rr0zd82f2sig.css","style"]
+:HC["/",""]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"a0rimatFuBnn95noGBtG9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
