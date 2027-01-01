@@ -19,6 +19,7 @@ npm run build    # version finale, à lancer avec npm start
 | Téléphone, WhatsApp, e-mail, réseaux | `src/data/contact.ts` |
 | Couleurs et typographie | `src/styles/base.css` |
 | Masque et plaque de verre en 3D de l'ouverture | `src/lib/masque/` (three.js) |
+| Image montrée quand on partage le lien | `src/app/opengraph-image.jpg` (1200 × 630) |
 | Effet de verre | `src/styles/verre.css` |
 | Sections de la page | `src/components/` |
 
