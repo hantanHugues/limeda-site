@@ -1,0 +1,54 @@
+.dem {
+  position: relative;
+  padding: clamp(100px, 10vw, 150px) var(--marge);
+  background:
+    radial-gradient(60vw 50vw at 90% 10%, color-mix(in srgb, var(--or) 22%, transparent), transparent 70%),
+    radial-gradient(70vw 60vw at 0 90%, var(--bordeaux), transparent 70%), var(--nuit);
+}
+.dem h2 {
+  margin-bottom: clamp(30px, 4vw, 56px);
+  font-size: clamp(46px, 6.4vw, 104px);
+}
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 84px);
+  padding: clamp(20px, 3.4vw, 52px);
+}
+.form .filtres {
+  margin-bottom: 14px;
+}
+.champs {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+}
+.champs label {
+  color: var(--or);
+}
+.champs :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ivoire) 50%, transparent);
+  border-radius: 0;
+  background: none;
+  color: var(--ivoire);
+  font-size: 18px;
+}
+.champs textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.champs :is(input, textarea):focus {
+  outline: 0;
+  border-color: var(--or);
+  box-shadow: 0 1px 0 var(--or);
+}
+@media (max-width: 960px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

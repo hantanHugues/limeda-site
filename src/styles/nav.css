@@ -1,0 +1,121 @@
+.nav {
+  position: fixed;
+  z-index: 50;
+  top: 14px;
+  left: var(--marge);
+  right: var(--marge);
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 99px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font: 500 23px/1 var(--titre);
+  text-decoration: none;
+}
+.logo small {
+  display: block;
+  margin-top: 3px;
+  font:
+    500 13px/1 'Instrument Sans',
+    sans-serif;
+  color: var(--or);
+}
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.nav nav a:not(.btn) {
+  padding: 10px 0;
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(var(--or), var(--or)) 0 82% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--doux);
+}
+.nav nav a:not(.btn):hover {
+  background-size: 100% 1px;
+}
+.nav .btn {
+  min-height: 44px;
+  padding: 0 22px;
+}
+/* Un seul bouton sur l'ouverture : celui du menu attend qu'on l'ait quittée. */
+.nav .btn {
+  max-width: 160px;
+  overflow: hidden;
+  transition:
+    max-width 0.6s var(--doux),
+    padding 0.6s var(--doux),
+    margin 0.6s var(--doux),
+    opacity 0.4s,
+    visibility 0.6s;
+}
+body:has(.scene:not(.avancee)) .nav .btn {
+  max-width: 0;
+  margin-left: -16px;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 960px) {
+  .nav nav {
+    display: none;
+  }
+  .burger {
+    display: grid;
+  }
+}
+
+.menu {
+  width: min(380px, 90vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 22px 26px;
+  border: 0;
+  border-left: 1px solid color-mix(in srgb, var(--or) 50%, transparent);
+  background: color-mix(in srgb, var(--nuit) 72%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.4);
+  backdrop-filter: blur(30px) saturate(1.4);
+  color: var(--ivoire);
+  transform: translateX(100%);
+  transition:
+    transform 0.5s var(--doux),
+    display 0.5s allow-discrete,
+    overlay 0.5s allow-discrete;
+}
+.menu[open] {
+  transform: none;
+}
+@starting-style {
+  .menu[open] {
+    transform: translateX(100%);
+  }
+}
+.menu::backdrop {
+  background: color-mix(in srgb, var(--noir) 55%, transparent);
+}
+.menu .rond {
+  margin: 0 0 26px auto;
+}
+.menu a:not(.btn) {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--filet);
+  font: 32px/1.1 var(--titre);
+  text-decoration: none;
+}
+.menu .btn {
+  width: 100%;
+  margin-top: 30px;
+}

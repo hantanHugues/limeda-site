@@ -1,0 +1,15 @@
+@import '@fontsource-variable/bodoni-moda/opsz.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+
+@import './base.css';
+@import './verre.css';
+@import './nav.css';
+@import './scene.css';
+@import './offre.css';
+@import './carte.css';
+@import './departements.css';
+@import './galerie.css';
+@import './demande.css';
+@import './contact.css';

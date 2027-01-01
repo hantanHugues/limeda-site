@@ -1,0 +1,162 @@
+.galerie {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 56px;
+  padding: clamp(110px, 11vw, 170px) 0;
+  background: var(--nuit);
+  border-radius: 40px 40px 0 0;
+  overflow: clip;
+}
+.galerie header {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 40px;
+  padding: 0 var(--marge);
+}
+.galerie h2 {
+  font-size: clamp(54px, 8vw, 128px);
+  line-height: 0.95;
+}
+.mur {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 1.3vw, 22px);
+  padding: 0 clamp(10px, 1.6vw, 26px);
+}
+.colonne {
+  flex: 1;
+}
+.bande {
+  display: grid;
+  gap: clamp(8px, 1.3vw, 22px);
+  padding-bottom: clamp(8px, 1.3vw, 22px);
+}
+/* Le mur défile tout seul : une colonne monte, la suivante descend. */
+@media (prefers-reduced-motion: no-preference) {
+  .mur.defile {
+    height: min(88svh, 1100px);
+    overflow: hidden;
+    -webkit-mask: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+    mask: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  }
+  .defile .colonne {
+    animation: monter var(--duree) linear infinite;
+  }
+  .defile .colonne:nth-child(even) {
+    animation-direction: reverse;
+  }
+  .defile:is(.pause, :active, :has(:focus-visible)) .colonne {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .defile:hover .colonne {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bande[aria-hidden='true'] {
+    display: none;
+  }
+}
+@keyframes monter {
+  to {
+    transform: translateY(-50%);
+  }
+}
+.colonne button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+}
+.colonne img {
+  width: 100%;
+  height: auto;
+  transition: transform 1.4s var(--doux);
+}
+.colonne button:hover img {
+  transform: scale(1.05);
+}
+
+.visionneuse {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  gap: 16px;
+  padding: 22px;
+}
+.visionneuse-fond {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--noir) 70%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  backdrop-filter: blur(30px) saturate(1.3);
+}
+/* La photo occupe toute la place disponible sans changer de proportions. */
+.visionneuse-photo {
+  position: relative;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.visionneuse-photo:active {
+  cursor: grabbing;
+}
+.visionneuse-photo img {
+  object-fit: cover;
+}
+.visionneuse-barre {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px;
+  border-radius: 99px;
+}
+.visionneuse-barre b {
+  min-width: 7.5em;
+  font: 500 21px/1.1 var(--titre);
+  text-align: center;
+}
+.visionneuse-barre .btn {
+  min-height: 46px;
+}
+.visionneuse .visionneuse-fermer {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: color-mix(in srgb, var(--noir) 60%, transparent);
+}
+.visionneuse .visionneuse-fermer:hover {
+  background: var(--or);
+}
+@media (max-width: 600px) {
+  .visionneuse {
+    padding: 78px 14px 18px;
+  }
+  .visionneuse-barre {
+    gap: 8px;
+  }
+  .visionneuse-barre b {
+    min-width: 0;
+    width: 5.6em;
+    font-size: 18px;
+  }
+  .visionneuse-barre .btn {
+    padding: 0 18px;
+  }
+}

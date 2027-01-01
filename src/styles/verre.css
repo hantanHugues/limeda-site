@@ -1,0 +1,66 @@
+/* La matière du site : une vitre dépolie dont l'arête s'allume en or sous la souris (--px, --py). */
+.verre {
+  --corps: var(--ivoire);
+  --fort: 20%;
+  --faible: 7%;
+  position: relative;
+  border-radius: 32px;
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--corps) var(--fort), transparent),
+    color-mix(in srgb, var(--corps) var(--faible), transparent) 55%,
+    color-mix(in srgb, var(--corps) calc((var(--fort) + var(--faible)) / 2), transparent)
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow:
+    0 30px 70px -30px color-mix(in srgb, var(--noir) 80%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ivoire) 30%, transparent);
+}
+.verre.fonce {
+  --corps: var(--noir);
+  --fort: 62%;
+  --faible: 40%;
+}
+.verre::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(260px circle at var(--px, 12%) var(--py, 0%), var(--or), transparent 75%),
+    linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--ivoire) 55%, transparent),
+      color-mix(in srgb, var(--ivoire) 10%, transparent) 40%,
+      color-mix(in srgb, var(--or) 45%, transparent)
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .verre {
+    --fort: 88%;
+    --faible: 80%;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .verre,
+  .verre.fonce {
+    --fort: 94%;
+    --faible: 90%;
+  }
+}
+/* La navigation passe sur des fonds clairs comme sombres : plus dense, teintée bordeaux. */
+.verre.fonce.nav {
+  --corps: var(--nuit);
+  --fort: 84%;
+  --faible: 70%;
+}

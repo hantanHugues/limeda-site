@@ -1,0 +1,205 @@
+/* Palette officielle. Toutes les nuances du site sont des mélanges de ces quatre couleurs. */
+:root {
+  --bordeaux: #5a0e22;
+  --or: #dcb97d;
+  --ivoire: #f7eedd;
+  --noir: #0b0708;
+
+  --nuit: color-mix(in srgb, var(--bordeaux) 50%, var(--noir));
+  --filet: color-mix(in srgb, currentColor 22%, transparent);
+
+  --titre: 'Bodoni Moda Variable', 'Bodoni 72', Didot, serif;
+  --marge: max(5vw, 18px);
+  --doux: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  color-scheme: dark;
+  margin: 0;
+  background: var(--nuit);
+  color: var(--ivoire);
+  font:
+    17px/1.6 'Instrument Sans',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titre);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(38px, 4.6vw, 74px);
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+small {
+  font-size: 15px;
+}
+:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
+}
+.i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(
+      100deg,
+      transparent 35%,
+      color-mix(in srgb, var(--ivoire) 75%, transparent) 50%,
+      transparent 65%
+    )
+    120% 0 / 250% 100% no-repeat var(--or);
+  color: var(--noir);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-position 0.9s var(--doux),
+    transform 0.25s var(--doux);
+}
+.btn:hover {
+  background-position: -20% 0;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn.contour {
+  background: none;
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: inherit;
+}
+
+.rond {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--or) 60%, transparent);
+  border-radius: 50%;
+  background: none;
+  color: var(--or);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.rond:hover {
+  background: var(--or);
+  color: var(--noir);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Lu par les lecteurs d'écran, invisible à l'écran. */
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Une ligne de départements : filtre de la galerie, onglets de la demande. */
+.filtres {
+  display: flex;
+  gap: 4px 26px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filtres button {
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--or), var(--or)) 0 88% / 0 1px no-repeat;
+  font-weight: 500;
+  transition:
+    background-size 0.4s var(--doux),
+    color 0.3s;
+}
+.filtres button:is(:hover, [aria-pressed='true'], [aria-selected='true']) {
+  color: var(--or);
+}
+.filtres button:is([aria-pressed='true'], [aria-selected='true']) {
+  background-size: 100% 1px;
+}
+.filtres sup {
+  margin-left: 4px;
+  font-size: 13px;
+}
+
+.rappel {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 20px;
+  box-shadow: 0 16px 40px -12px var(--noir);
+}
